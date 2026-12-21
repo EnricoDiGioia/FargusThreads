@@ -1,11 +1,11 @@
 # O plano grátis do Supabase pausa o projeto depois de 7 dias sem uso.
-# Este robô faz uma consulta a cada 3 dias para o Supabase do FargusThreads
+# Este robô faz uma consulta todo dia para o Supabase do FargusThreads
 # continuar acordado. (O do FargusGram tem o robô dele, no repositório de lá.)
 name: Manter o Supabase acordado
 
 on:
   schedule:
-    - cron: '41 10 */3 * *'
+    - cron: '41 10 * * *'
   workflow_dispatch:
 
 permissions:
