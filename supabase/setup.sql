@@ -1169,8 +1169,9 @@ end $$;
 
 -- Usado pelo robô que mantém o Supabase acordado
 create or replace function public.ping()
-returns text language sql stable set search_path = '' as $$
-  select 'ok'::text;
+returns text language sql stable security definer set search_path = '' as $$
+  -- Lê uma tabela de verdade: só devolver 'ok' não contava como uso no Supabase
+  select 'ok'::text from (select count(*) from public.players) as t;
 $$;
 
 
